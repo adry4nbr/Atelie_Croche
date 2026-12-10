@@ -18,21 +18,22 @@ import {
 import { SPRING_CONFIG } from "./config";
 
 /**
- * AJUSTE FINO DA CURVA
- * x: fração da largura (0 = borda esquerda, 1 = borda direita)
- * y: fração da distância entre o topo e o botão final (sempre crescente)
+ * AJUSTE FINO (valores em px, pensados para 390px)
+ * Cada <section data-yarn="left|right"> define o lado por onde o fio desce.
+ * O fio fica em z-[3], sobre fundos e fotos. Textos e botões em z-[4].
  */
-const ANCHORS = [
-  { x: -0.02, y: 0.03 }, // entra pela esquerda
-  { x: 0.92, y: 0.18 }, // direita
-  { x: 0.07, y: 0.38 }, // esquerda
-  { x: 0.93, y: 0.56 }, // direita
-  { x: 0.08, y: 0.74 }, // esquerda
-  { x: 0.85, y: 0.88 }, // direita, e desce até o botão
-] as const;
-
-/** 0 = diagonais retas | 1 = "S" bem arredondado */
-const CURVE_TENSION = 0.6;
+/** Distância do fio até a borda */
+const EDGE = 14;
+/** Largura das ondas na descida lateral */
+const SWING = 25;
+/** Altura de cada meia onda (menor = mais movimento) */
+const HALF_WAVE = 130;
+/** Quanto o cruzamento invade cada seção (fração da altura da janela) */
+const REACH = 1;
+/** 0 = diagonal reta | 1 = "S" bem arredondado */
+const CURVE_TENSION = 0.55;
+/** Altura do gancho final até o botão */
+const HOOK = 150;
 /** No desktop o fio fica contido nesta coluna central */
 const MAX_COLUMN = 1024;
 /** Onde a agulha está na tela antes de rolar (fração da altura da janela) */
@@ -60,12 +61,76 @@ interface YarnPathProps {
   targetRef?: RefObject<HTMLElement | null>;
 }
 
-function buildPath(points: Point[]): string {
-  return points.slice(1).reduce((d, end, i) => {
-    const start = points[i];
-    const pull = (end.y - start.y) * CURVE_TENSION;
-    return `${d} C ${start.x} ${start.y + pull}, ${end.x} ${end.y - pull}, ${end.x} ${end.y}`;
-  }, `M ${points[0].x} ${points[0].y}`);
+/** Liga os pontos com tangentes verticais: sem quinas em nenhuma emenda */
+function curveTo(from: Point, to: Point): string {
+  const pull = (to.y - from.y) * CURVE_TENSION;
+  return ` C ${from.x} ${from.y + pull}, ${to.x} ${to.y - pull}, ${to.x} ${to.y}`;
+}
+
+function buildPath(
+  container: HTMLElement,
+  target: HTMLElement | null,
+): Geometry | null {
+  const box = container.getBoundingClientRect();
+  const sections = Array.from(
+    container.querySelectorAll<HTMLElement>("[data-yarn]"),
+  );
+  if (sections.length === 0) return null;
+
+  const column = Math.min(box.width, MAX_COLUMN);
+  const left = (box.width - column) / 2 + EDGE;
+  const right = box.width - left;
+  const button = target?.getBoundingClientRect();
+  const endY = button
+    ? button.top - box.top + button.height / 2
+    : box.height - HOOK;
+
+  let d = "";
+  let last: Point = { x: left, y: 0 };
+
+  sections.forEach((section, i) => {
+    const rect = section.getBoundingClientRect();
+    const isLeft = section.dataset.yarn === "left";
+    const isFirst = i === 0;
+    const isLast = i === sections.length - 1;
+    const x = isLeft ? left : right;
+    const inward = isLeft ? 1 : -1;
+    const top = rect.top - box.top;
+    const reach = Math.min(window.innerHeight * REACH, rect.height * 0.38);
+
+    let startY = top + (isFirst ? 80 : reach);
+    let stopY = isLast ? endY - HOOK : top + rect.height - reach;
+    // Seção final baixa: garante que o fio continue sempre descendo
+    if (isLast) startY = Math.max(Math.min(startY, stopY), last.y + 120);
+    stopY = Math.max(stopY, startY);
+
+    const start: Point = { x, y: startY };
+    d += isFirst ? `M ${start.x} ${start.y}` : curveTo(last, start);
+    last = start;
+
+    // Ondas: alterna entre a borda e o lado de dentro, terminando na borda
+    const length = stopY - startY;
+    if (length > 0) {
+      const steps = Math.max(2, 2 * Math.round(length / (2 * HALF_WAVE)));
+      for (let step = 1; step <= steps; step++) {
+        const point: Point = {
+          x: step % 2 === 1 ? x + inward * SWING : x,
+          y: startY + (length * step) / steps,
+        };
+        d += curveTo(last, point);
+        last = point;
+      }
+    }
+
+    if (isLast && button) {
+      // Gancho que entra pela lateral do botão
+      const edgeX = (isLeft ? button.left : button.right) - box.left;
+      d += ` C ${last.x} ${last.y + (endY - last.y) * 0.7}, ${edgeX - inward * 36} ${endY}, ${edgeX} ${endY}`;
+      last = { x: edgeX, y: endY };
+    }
+  });
+
+  return { width: box.width, height: box.height, endY: last.y, d };
 }
 
 export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
@@ -83,30 +148,8 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    const measure = () => {
-      const box = container.getBoundingClientRect();
-      const target = targetRef?.current?.getBoundingClientRect();
-      const column = Math.min(box.width, MAX_COLUMN);
-      const offsetX = (box.width - column) / 2;
-      const end: Point = target
-        ? {
-            x: target.left - box.left + target.width / 2,
-            y: target.top - box.top,
-          }
-        : { x: box.width / 2, y: box.height - 120 };
-
-      const points = ANCHORS.map((a) => ({
-        x: offsetX + a.x * column,
-        y: a.y * end.y,
-      }));
-
-      setGeometry({
-        width: box.width,
-        height: box.height,
-        endY: end.y,
-        d: buildPath([...points, end]),
-      });
-    };
+    const measure = () =>
+      setGeometry(buildPath(container, targetRef?.current ?? null));
 
     const observer = new ResizeObserver(measure);
     observer.observe(container);
@@ -135,7 +178,13 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
         if (samples[mid].y < targetY) low = mid + 1;
         else high = mid;
       }
-      const length = samples[low].length;
+      // Interpola entre duas amostras para a agulha deslizar sem degraus
+      const next = samples[low];
+      const prev = samples[Math.max(low - 1, 0)];
+      const span = next.y - prev.y;
+      const ratio =
+        span > 0 ? Math.min(Math.max((targetY - prev.y) / span, 0), 1) : 1;
+      const length = prev.length + (next.length - prev.length) * ratio;
       drawn.set(length / total);
 
       const tip = path.getPointAtLength(length);
@@ -168,7 +217,7 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute left-0 top-0 z-[1] overflow-hidden"
+      className="pointer-events-none absolute left-0 top-0 z-3 overflow-hidden"
       width={geometry.width}
       height={geometry.height}
       viewBox={`0 0 ${geometry.width} ${geometry.height}`}
