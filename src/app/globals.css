@@ -8,9 +8,9 @@
   --color-text-primary: #221b1d;
   --color-text-muted: #5e5054;
   --color-line: #e4d4d6;
+  --color-bg-patch: #fbf6ea;
 
   --tracking-label: 0.15em;
-  --drop-shadow-piece: 0 18px 22px rgb(143 77 87 / 0.28);
 
   --font-serif: var(--font-display), Georgia, serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
@@ -24,4 +24,8 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+h1 {
+  color: #fbf6ea;
 }

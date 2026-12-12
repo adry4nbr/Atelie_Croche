@@ -1,8 +1,13 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  type Variants,
+} from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { buildWhatsAppUrl, type Piece } from "@/data/catalog";
 import { SPRING_CONFIG } from "./config";
@@ -32,6 +37,20 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
   const maskId = `stitch-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const reduceMotion = useReducedMotion();
 
+  // Só flutua quando está perto da tela; cada card tem um ritmo um pouco diferente
+  const photoRef = useRef<HTMLDivElement>(null);
+  const nearScreen = useInView(photoRef, { margin: "120px" });
+  const floating = nearScreen && !reduceMotion;
+  const { y, rotate, duration, phaseStep } = SPRING_CONFIG.float;
+  const floatTransition = floating
+    ? {
+        duration: duration + (Number(piece.number) % 3) * phaseStep,
+        ease: "easeInOut" as const,
+        repeat: Infinity,
+        repeatType: "mirror" as const,
+      }
+    : { duration: 0.6 };
+
   return (
     // Surgida de baixo para cima, separada do toque para as animações não brigarem
     <motion.div
@@ -48,20 +67,44 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
         onClick={() => onOpen(piece)}
         className="cursor-pointer overflow-hidden rounded-2xl bg-bg-surface"
       >
-        {/* O whileInView fica aqui: elementos dentro de <mask> não são observáveis */}
+        {/* Retalho bege "costurado" no card. O whileInView fica aqui: elementos dentro de <mask> não são observáveis */}
         <motion.div
+          ref={photoRef}
           initial={reduceMotion ? "visible" : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="relative aspect-4/5"
+          className="relative aspect-square overflow-hidden rounded-t-xl bg-bg-patch"
         >
-          <Image
-            src={piece.image.src}
-            alt={piece.image.alt}
-            fill
-            sizes="(min-width: 768px) 480px, 100vw"
-            className="object-contain p-10 drop-shadow-piece"
-          />
+          {/* Sombra no "chão": encolhe e clareia quando a peça sobe */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center">
+            <motion.div
+              animate={
+                floating
+                  ? { scaleX: [0.8, 1], opacity: [0.4, 0.6] }
+                  : { scaleX: 1, opacity: 0.45 }
+              }
+              transition={floatTransition}
+              className="h-4 w-1/2 rounded-full bg-accent-dark blur-lg"
+            />
+          </div>
+
+          <motion.div
+            className="absolute inset-0"
+            animate={
+              floating
+                ? { y: [-y, y], rotate: [-rotate, rotate] }
+                : { y: 0, rotate: 0 }
+            }
+            transition={floatTransition}
+          >
+            <Image
+              src={piece.image.src}
+              alt={piece.image.alt}
+              fill
+              sizes="(min-width: 1024px) 320px, (min-width: 768px) 360px, 100vw"
+              className="object-contain px-8 pb-14 pt-8"
+            />
+          </motion.div>
 
           {/* A máscara se desenha e vai revelando o pesponto tracejado */}
           <div className="pointer-events-none absolute inset-3">
@@ -84,7 +127,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
                     variants={stitch}
                     width="100%"
                     height="100%"
-                    rx="10"
+                    rx="6"
                     stroke="white"
                     strokeWidth="6"
                     fill="none"
@@ -94,7 +137,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
               <rect
                 width="100%"
                 height="100%"
-                rx="10"
+                rx="6"
                 strokeWidth="1.2"
                 strokeDasharray="4 4"
                 mask={`url(#${maskId})`}
@@ -103,7 +146,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
             </svg>
           </div>
 
-          <span className="absolute left-6 top-5 z-4 font-serif text-xl text-text-primary">
+          <span className="absolute left-5 top-4 z-4 font-serif text-xl text-text-primary">
             {piece.number}
           </span>
 
@@ -114,7 +157,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
               event.stopPropagation();
               onOpen(piece);
             }}
-            className="absolute bottom-5 right-5 z-4 grid size-11 place-items-center rounded-full bg-bg-primary text-text-primary"
+            className="absolute bottom-4 right-4 z-4 grid size-11 place-items-center rounded-full bg-bg-primary text-text-primary"
           >
             <ArrowUpRight size={18} strokeWidth={1.5} />
           </button>
