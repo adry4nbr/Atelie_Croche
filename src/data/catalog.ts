@@ -14,6 +14,9 @@ export interface Piece {
 }
 
 // TODO: trocar todo o conteúdo abaixo pelos dados reais da artesã.
+/** Peça que levita no Hero */
+export const FEATURED_ID = "caminho-de-mesa-rosa";
+
 export const WHATSAPP_NUMBER = "5581999999999";
 
 // TODO: a artesã vai enviar nome, medidas, linha e cores de cada peça.
@@ -28,7 +31,10 @@ export const catalog: readonly Piece[] = [
     dimensions: "A confirmar",
     description: "A confirmar",
     colors: ["Branco", "Vermelho", "Verde", "Dourado"],
-    image: { src: "/pecas/jogo-americano.webp", alt: "Jogo americano redondo de crochê com borda de botões vermelhos" },
+    image: {
+      src: "/pecas/jogo-americano.webp",
+      alt: "Jogo americano redondo de crochê com borda de botões vermelhos",
+    },
   },
   {
     id: "toalhinha-rendada",
@@ -39,7 +45,10 @@ export const catalog: readonly Piece[] = [
     dimensions: "A confirmar",
     description: "A confirmar",
     colors: ["Branco"],
-    image: { src: "/pecas/toalhinha-rendada.webp", alt: "Toalhinha de crochê rendada em formato de flor" },
+    image: {
+      src: "/pecas/toalhinha-rendada.webp",
+      alt: "Toalhinha de crochê rendada em formato de flor",
+    },
   },
   {
     id: "caminho-de-mesa-rosa",
@@ -50,7 +59,10 @@ export const catalog: readonly Piece[] = [
     dimensions: "A confirmar",
     description: "A confirmar",
     colors: ["Branco", "Rosé antigo", "Verde"],
-    image: { src: "/pecas/caminho-de-mesa-rosa.webp", alt: "Caminho de mesa de crochê com rosas e folhas" },
+    image: {
+      src: "/pecas/caminho-de-mesa-rosa.webp",
+      alt: "Caminho de mesa de crochê com rosas e folhas",
+    },
   },
 ];
 

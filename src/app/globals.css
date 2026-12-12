@@ -9,6 +9,7 @@
   --color-text-muted: #5e5054;
   --color-line: #e4d4d6;
   --color-bg-patch: #fbf6ea;
+  --color-bg-sand: #f4e8d9;
 
   --tracking-label: 0.15em;
 
@@ -24,8 +25,4 @@ html {
   html {
     scroll-behavior: auto;
   }
-}
-
-h1 {
-  color: #fbf6ea;
 }

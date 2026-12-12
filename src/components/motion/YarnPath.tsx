@@ -36,8 +36,10 @@ const CURVE_TENSION = 0.55;
 const HOOK = 150;
 /** No desktop o fio fica contido nesta coluna central */
 const MAX_COLUMN = 1024;
-/** Onde a agulha está na tela antes de rolar (fração da altura da janela) */
-const INITIAL_REACH = 0.6;
+/** Altura da agulha na tela logo no começo da rolagem (fração da altura da janela) */
+const READING_START = 0.35;
+/** Quanto a pessoa rola (px) até o fio terminar de aparecer; antes disso ele fica escondido */
+const FIRST_SCROLL = 120;
 const SAMPLES = 500;
 
 interface Point {
@@ -148,6 +150,7 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
 
   const smooth = useSpring(progress, SPRING_CONFIG.thread);
   const drawn = useMotionValue(0);
+  const visibility = useMotionValue(0);
 
   // Mede o container e o botão, e gera a curva em pixels reais (sem distorção)
   useEffect(() => {
@@ -170,12 +173,26 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
       if (!path || !geometry || samples.length === 0) return;
 
       const total = samples[samples.length - 1].length;
-      const startY = Math.min(
-        window.innerHeight * INITIAL_REACH,
+      const vh = window.innerHeight;
+      const p = Math.min(Math.max(value, 0), 1);
+      const scrollable = Math.max(geometry.height - vh, 0);
+
+      // Posição da agulha na tela: começa em READING_START e termina na altura do botão
+      const endOffset = Math.max(geometry.endY - scrollable, 0);
+      const offset = vh * READING_START + (endOffset - vh * READING_START) * p;
+      const follow = p * scrollable + offset;
+
+      // Até a primeira rolada o fio e a agulha ficam escondidos; depois aparecem e acompanham a tela
+      const reveal =
+        scrollable > 0 ? Math.min((p * scrollable) / FIRST_SCROLL, 1) : 1;
+      visibility.set(reveal);
+      needleRef.current?.setAttribute("opacity", String(reveal));
+
+      const pathStart = samples[0].y;
+      const targetY = Math.min(
+        pathStart + (follow - pathStart) * reveal,
         geometry.endY,
       );
-      const clamped = Math.min(Math.max(value, 0), 1);
-      const targetY = startY + clamped * (geometry.endY - startY);
 
       let low = 0;
       let high = samples.length - 1;
@@ -202,7 +219,7 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
         `translate(${tip.x} ${tip.y}) rotate(${angle})`,
       );
     },
-    [geometry, drawn],
+    [geometry, drawn, visibility],
   );
 
   useEffect(() => {
@@ -235,7 +252,9 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
         className="stroke-accent-primary"
         strokeWidth={1.5}
         strokeLinecap="round"
-        style={reduceMotion ? undefined : { pathLength: drawn }}
+        style={
+          reduceMotion ? undefined : { pathLength: drawn, opacity: visibility }
+        }
       />
       {!reduceMotion && (
         // Agulha: o olho fica em (0,0), onde o fio termina

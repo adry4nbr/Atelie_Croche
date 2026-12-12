@@ -14,8 +14,8 @@ export function Showcase({ pieces, onOpen }: ShowcaseProps) {
   const reduceMotion = useReducedMotion();
 
   return (
-    // O fio desce por este lado; ele precisa de py-24 para o cruzamento entre seções
-    <section id="pecas" data-yarn="right" className="scroll-mt-16 py-24">
+    // O fio desce por este lado e passa por cima do conteúdo, então o espaço entre seções é só de design
+    <section id="pecas" data-yarn="right" className="scroll-mt-16 pb-24 pt-8">
       <div className="mx-auto max-w-5xl px-6">
         <motion.header
           initial={reduceMotion ? false : { opacity: 0, y: 32 }}
