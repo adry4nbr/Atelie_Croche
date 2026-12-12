@@ -18,7 +18,7 @@ const body = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AlcirCroche | Peças de crochê feitas à mão",
+  title: "alcir arte.crochê | Peças de crochê feitas à mão",
   description:
     "Peças de crochê autorais, feitas à mão e sob encomenda. Escolha a sua e peça pelo WhatsApp.",
 };

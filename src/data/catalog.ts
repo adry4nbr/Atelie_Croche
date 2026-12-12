@@ -6,9 +6,9 @@ export interface Piece {
   eyebrow: string;
   title: string;
   yarn: string;
-  leadTime: string;
   dimensions: string;
   description: string;
+  /** Cores da foto; as finais são combinadas pelo WhatsApp */
   colors: readonly string[];
   image: { src: string; alt: string };
 }
@@ -16,64 +16,41 @@ export interface Piece {
 // TODO: trocar todo o conteúdo abaixo pelos dados reais da artesã.
 export const WHATSAPP_NUMBER = "5581999999999";
 
+// TODO: a artesã vai enviar nome, medidas, linha e cores de cada peça.
+// Tudo que está "A confirmar" é provisório.
 export const catalog: readonly Piece[] = [
   {
-    id: "bolsa-mare",
+    id: "jogo-americano-botoes",
     number: "01",
-    eyebrow: "Para levar com você",
-    title: "Bolsa Maré",
-    yarn: "Fio Náutico Premium",
-    leadTime: "Sob encomenda • 5 dias úteis",
-    dimensions: "32 × 28 cm, alça de 55 cm",
-    description:
-      "Trama fechada e estruturada, que mantém a forma no uso diário.",
-    colors: ["Areia", "Rosé", "Carvão"],
-    image: {
-      src: "/pecas/bolsa-mare.jpg",
-      alt: "Bolsa de crochê Maré em fio náutico",
-    },
+    eyebrow: "Para a sua mesa",
+    title: "Jogo Americano Botões de Rosa",
+    yarn: "Linha a confirmar",
+    dimensions: "A confirmar",
+    description: "A confirmar",
+    colors: ["Branco", "Vermelho", "Verde", "Dourado"],
+    image: { src: "/pecas/jogo-americano.webp", alt: "Jogo americano redondo de crochê com borda de botões vermelhos" },
   },
   {
-    id: "top-brisa",
+    id: "toalhinha-rendada",
     number: "02",
-    eyebrow: "Para vestir leve",
-    title: "Top Brisa",
-    yarn: "Algodão Mercerizado",
-    leadTime: "Sob encomenda • 7 dias úteis",
-    dimensions: "Feito sob medida (P ao GG)",
-    description: "Pontos abertos e toque macio, ajustados às suas medidas.",
-    colors: ["Cru", "Terracota", "Malva"],
-    image: {
-      src: "/pecas/top-brisa.jpg",
-      alt: "Top de crochê Brisa em algodão",
-    },
+    eyebrow: "Para decorar",
+    title: "Toalhinha Rendada",
+    yarn: "Linha a confirmar",
+    dimensions: "A confirmar",
+    description: "A confirmar",
+    colors: ["Branco"],
+    image: { src: "/pecas/toalhinha-rendada.webp", alt: "Toalhinha de crochê rendada em formato de flor" },
   },
   {
-    id: "manta-ninho",
+    id: "caminho-de-mesa-rosa",
     number: "03",
-    eyebrow: "Para a sua casa",
-    title: "Manta Ninho",
-    yarn: "Algodão Encorpado",
-    leadTime: "Sob encomenda • 15 dias úteis",
-    dimensions: "130 × 170 cm",
-    description: "Relevos amplos que dão peso e textura ao sofá ou à cama.",
-    colors: ["Off-white", "Blush", "Caramelo"],
-    image: {
-      src: "/pecas/manta-ninho.jpg",
-      alt: "Manta de crochê Ninho com pontos em relevo",
-    },
-  },
-  {
-    id: "bucket-sol",
-    number: "04",
-    eyebrow: "Para dias de sol",
-    title: "Bucket Sol",
-    yarn: "Fio de Algodão",
-    leadTime: "Sob encomenda • 4 dias úteis",
-    dimensions: "Circunferência de 56 a 58 cm",
-    description: "Aba macia e copa firme, com acabamento em ponto baixo.",
-    colors: ["Cru", "Rosé", "Oliva"],
-    image: { src: "/pecas/bucket-sol.jpg", alt: "Chapéu bucket de crochê Sol" },
+    eyebrow: "Para a sua mesa",
+    title: "Caminho de Mesa com Rosa",
+    yarn: "Linha a confirmar",
+    dimensions: "A confirmar",
+    description: "A confirmar",
+    colors: ["Branco", "Rosé antigo", "Verde"],
+    image: { src: "/pecas/caminho-de-mesa-rosa.webp", alt: "Caminho de mesa de crochê com rosas e folhas" },
   },
 ];
 

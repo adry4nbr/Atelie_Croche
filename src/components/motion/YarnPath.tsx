@@ -20,7 +20,7 @@ import { SPRING_CONFIG } from "./config";
 /**
  * AJUSTE FINO (valores em px, pensados para 390px)
  * Cada <section data-yarn="left|right"> define o lado por onde o fio desce.
- * O fio fica em z-[3], sobre fundos e fotos. Textos e botões em z-[4].
+ * O fio fica em z-3, sobre fundos e fotos. Textos e botões em z-4.
  */
 /** Distância do fio até a borda */
 const EDGE = 14;
@@ -29,7 +29,7 @@ const SWING = 25;
 /** Altura de cada meia onda (menor = mais movimento) */
 const HALF_WAVE = 130;
 /** Quanto o cruzamento invade cada seção (fração da altura da janela) */
-const REACH = 1;
+const REACH = 0.3;
 /** 0 = diagonal reta | 1 = "S" bem arredondado */
 const CURVE_TENSION = 0.55;
 /** Altura do gancho final até o botão */
@@ -111,7 +111,13 @@ function buildPath(
     // Ondas: alterna entre a borda e o lado de dentro, terminando na borda
     const length = stopY - startY;
     if (length > 0) {
-      const steps = Math.max(2, 2 * Math.round(length / (2 * HALF_WAVE)));
+      // Trecho curto demais para uma onda inteira desce reto (evita o "bico")
+      const steps = 2 * Math.round(length / (2 * HALF_WAVE));
+      if (steps === 0) {
+        const end: Point = { x, y: stopY };
+        d += curveTo(last, end);
+        last = end;
+      }
       for (let step = 1; step <= steps; step++) {
         const point: Point = {
           x: step % 2 === 1 ? x + inward * SWING : x,
@@ -226,7 +232,7 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
       <motion.path
         ref={pathRef}
         d={geometry.d}
-        stroke="#B86B77"
+        className="stroke-accent-primary"
         strokeWidth={1.5}
         strokeLinecap="round"
         style={reduceMotion ? undefined : { pathLength: drawn }}
@@ -236,9 +242,15 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
         <g ref={needleRef}>
           <path
             d="M -5 0 C -3 -3, 4 -2.5, 18 0 C 4 2.5, -3 3, -5 0 Z"
-            fill="#8F4D57"
+            className="fill-accent-dark"
           />
-          <ellipse cx="0" cy="0" rx="2.6" ry="0.9" fill="#FAF5F5" />
+          <ellipse
+            cx="0"
+            cy="0"
+            rx="2.6"
+            ry="0.9"
+            className="fill-bg-primary"
+          />
         </g>
       )}
     </svg>
