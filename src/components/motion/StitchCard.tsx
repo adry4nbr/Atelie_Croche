@@ -3,7 +3,7 @@
 import { useId, useRef } from "react";
 import Image from "next/image";
 import {
-  motion,
+  m,
   useInView,
   useReducedMotion,
   type Variants,
@@ -53,23 +53,22 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
 
   return (
     // Surgida de baixo para cima, separada do toque para as animações não brigarem
-    <motion.div
+    <m.div
       initial={reduceMotion ? false : { opacity: 0, y: 64 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ y: SPRING_CONFIG.reveal, opacity: { duration: 0.6 } }}
       className="h-full"
     >
-      <motion.article
+      <m.article
         variants={card}
         initial="rest"
         whileHover="stretch"
         whileTap={["tap", "stretch"]}
-        onClick={() => onOpen(piece)}
-        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-bg-surface"
+        className="flex h-full flex-col overflow-hidden rounded-2xl bg-bg-surface"
       >
         {/* Retalho bege "costurado" no card. O whileInView fica aqui: elementos dentro de <mask> não são observáveis */}
-        <motion.div
+        <m.div
           ref={photoRef}
           initial={reduceMotion ? "visible" : "hidden"}
           whileInView="visible"
@@ -78,7 +77,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
         >
           {/* Sombra no "chão": encolhe e clareia quando a peça sobe */}
           <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center">
-            <motion.div
+            <m.div
               animate={
                 floating
                   ? { scaleX: [0.8, 1], opacity: [0.4, 0.6] }
@@ -89,7 +88,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
             />
           </div>
 
-          <motion.div
+          <m.div
             className="absolute inset-0"
             animate={
               floating
@@ -102,14 +101,15 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
               src={piece.image.src}
               alt={piece.image.alt}
               fill
-              sizes="(min-width: 1024px) 320px, (min-width: 768px) 360px, 100vw"
+              sizes="(min-width: 1024px) 320px, (min-width: 768px) 360px, calc(100vw - 7rem)"
               className="object-contain px-8 pb-14 pt-8"
             />
-          </motion.div>
+          </m.div>
 
           {/* A máscara se desenha e vai revelando o pesponto tracejado */}
           <div className="pointer-events-none absolute inset-3">
             <svg
+              aria-hidden="true"
               width="100%"
               height="100%"
               fill="none"
@@ -124,7 +124,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
                   width="2000"
                   height="2000"
                 >
-                  <motion.rect
+                  <m.rect
                     variants={stitch}
                     width="100%"
                     height="100%"
@@ -154,15 +154,12 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
           <button
             type="button"
             aria-label={`Ver detalhes de ${piece.title}`}
-            onClick={(event) => {
-              event.stopPropagation();
-              onOpen(piece);
-            }}
-            className="absolute bottom-4 right-4 z-4 grid size-11 place-items-center rounded-full bg-bg-primary text-text-primary"
+            onClick={() => onOpen(piece)}
+            className="absolute bottom-4 right-4 z-4 grid size-11 cursor-pointer place-items-center rounded-full bg-bg-primary text-text-primary"
           >
-            <ArrowUpRight size={18} strokeWidth={1.5} />
+            <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
           </button>
-        </motion.div>
+        </m.div>
 
         <div className="flex flex-1 flex-col px-5 pb-4 pt-5">
           <div className="relative z-4">
@@ -185,15 +182,15 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
               href={buildWhatsAppUrl(piece)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={(event) => event.stopPropagation()}
               className="relative z-4 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-dark"
             >
-              Quero uma assim <ArrowUpRight size={16} strokeWidth={1.5} />
+              Quero uma assim{" "}
+              <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>
             <ThreadKnot className="relative z-4 text-accent-primary" />
           </div>
         </div>
-      </motion.article>
-    </motion.div>
+      </m.article>
+    </m.div>
   );
 }

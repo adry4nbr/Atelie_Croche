@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { SPRING_CONFIG } from "@/components/motion/config";
 import { ThreadKnot } from "@/components/motion/ThreadKnot";
@@ -45,10 +45,10 @@ export function Header() {
         />
       )}
 
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-18 md:px-10">
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6 md:min-h-18 md:px-10">
         <a
           href="#"
-          className="flex items-center gap-3"
+          className="inline-flex min-h-11 items-center gap-3"
           aria-label="alcir arte.crochê, voltar ao topo"
         >
           <ThreadKnot className="h-4 w-10 text-accent-primary" />
@@ -64,13 +64,13 @@ export function Header() {
         >
           <a
             href="#pecas"
-            className="text-sm text-text-primary transition-colors hover:text-accent-dark"
+            className="inline-flex min-h-11 items-center text-sm text-text-primary transition-colors hover:text-accent-dark"
           >
             As peças
           </a>
           <a
             href="#fazer-a-mao"
-            className="text-sm text-text-primary transition-colors hover:text-accent-dark"
+            className="inline-flex min-h-11 items-center text-sm text-text-primary transition-colors hover:text-accent-dark"
           >
             O fazer à mão
           </a>
@@ -78,9 +78,10 @@ export function Header() {
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-accent-primary px-5 text-sm text-accent-dark transition-colors hover:bg-accent-primary hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-accent-primary px-5 text-sm text-accent-dark transition-colors hover:bg-accent-primary hover:text-white"
           >
-            Vamos conversar <ArrowUpRight size={14} strokeWidth={1.5} />
+            Vamos conversar{" "}
+            <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </nav>
 
@@ -93,17 +94,18 @@ export function Header() {
           className="grid size-11 place-items-center rounded-full text-text-primary md:hidden"
         >
           {open ? (
-            <X size={22} strokeWidth={1.5} />
+            <X size={22} strokeWidth={1.5} aria-hidden="true" />
           ) : (
-            <Menu size={22} strokeWidth={1.5} />
+            <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
           )}
         </button>
       </div>
 
       <AnimatePresence>
         {open && (
-          <motion.nav
+          <m.nav
             id="menu-principal"
+            aria-label="Principal"
             initial={{ opacity: 0, y: -8, scale: 0.96 }}
             animate={{
               opacity: 1,
@@ -133,11 +135,12 @@ export function Header() {
                 <Icon
                   size={16}
                   strokeWidth={1.5}
+                  aria-hidden="true"
                   className="text-accent-primary"
                 />
               </a>
             ))}
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
     </header>

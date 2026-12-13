@@ -30,3 +30,10 @@ html {
     scroll-behavior: auto;
   }
 }
+
+@layer base {
+  :is(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 3px;
+  }
+}

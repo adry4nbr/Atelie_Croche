@@ -1,16 +1,23 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useScroll } from "motion/react";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { YarnPath } from "@/components/motion/YarnPath";
 import { CraftDetail } from "@/components/sections/CraftDetail";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { FinalCTA, Footer } from "@/components/sections/FinalCTA";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Showcase } from "@/components/sections/Showcase";
-import { PieceDrawer } from "@/components/ui/PieceDrawer";
 import { WhatsAppFab } from "@/components/ui/WhatsAppFab";
 import { FEATURED_ID, catalog, type Piece } from "@/data/catalog";
+
+// Carrega a gaveta sob demanda apenas quando o usuário interage com alguma peça
+const PieceDrawer = dynamic(
+  () => import("@/components/ui/PieceDrawer").then((mod) => mod.PieceDrawer),
+  { ssr: false },
+);
 
 export default function Page() {
   const containerRef = useRef<HTMLElement>(null);
@@ -33,26 +40,40 @@ export default function Page() {
     catalog.find((piece) => piece.id === FEATURED_ID) ?? catalog[0];
 
   return (
-    <>
-      <Header />
-      <main
-        ref={containerRef}
-        className="relative isolate overflow-x-clip bg-bg-primary text-text-primary"
-      >
-        <YarnPath
-          containerRef={containerRef}
-          targetRef={ctaRef}
-          progress={scrollYProgress}
-        />
+    <MotionProvider>
+      <div inert={drawerOpen}>
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-accent-dark focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Pular para o conteúdo
+        </a>
 
-        <Hero piece={featured} />
-        <Showcase pieces={catalog} onOpen={openPiece} />
-        <CraftDetail />
-        <FinalCTA buttonRef={ctaRef} />
-      </main>
+        <Header />
+        <main
+          id="conteudo"
+          ref={containerRef}
+          className="relative isolate overflow-x-clip bg-bg-primary text-text-primary"
+        >
+          <YarnPath
+            containerRef={containerRef}
+            targetRef={ctaRef}
+            progress={scrollYProgress}
+          />
 
-      <PieceDrawer piece={selected} open={drawerOpen} onClose={closeDrawer} />
-      <WhatsAppFab />
-    </>
+          <Hero piece={featured} />
+          <Showcase pieces={catalog} onOpen={openPiece} />
+          <CraftDetail />
+          <FinalCTA buttonRef={ctaRef} />
+        </main>
+
+        <Footer />
+        <WhatsAppFab />
+      </div>
+
+      {selected && (
+        <PieceDrawer piece={selected} open={drawerOpen} onClose={closeDrawer} />
+      )}
+    </MotionProvider>
   );
 }

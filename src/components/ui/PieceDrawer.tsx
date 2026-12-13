@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
-  motion,
+  m,
   useDragControls,
   type PanInfo,
 } from "motion/react";
@@ -26,22 +26,55 @@ interface PieceDrawerProps {
 
 export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
   const dragControls = useDragControls();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
+  const titleId = useId();
 
-  // Esc fecha, a página de trás não rola e o foco volta para onde estava
+  // Esc fecha, Tab fica preso na gaveta, página não rola e foco volta ao fechar
   useEffect(() => {
     if (!open) return;
     lastFocus.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    const getFocusables = () => {
+      const dialog = dialogRef.current;
+      if (!dialog) return [];
+      return Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    };
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusables = getFocusables();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
     window.addEventListener("keydown", onKey);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
-      lastFocus.current?.focus();
+      // Aguarda o próximo frame para o atributo inert do fundo já ter sido removido
+      requestAnimationFrame(() => lastFocus.current?.focus());
     };
   }, [open, onClose]);
 
@@ -53,7 +86,7 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -65,11 +98,12 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
       )}
 
       {open && piece && (
-        <motion.div
+        <m.div
+          ref={dialogRef}
           key="sheet"
           role="dialog"
           aria-modal="true"
-          aria-label={piece.title}
+          aria-labelledby={titleId}
           initial={{ y: "100%" }}
           animate={{ y: 0, transition: SPRING_CONFIG.sheet }}
           exit={{ y: "100%", transition: { duration: 0.3, ease: "easeIn" } }}
@@ -95,7 +129,7 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
               onPointerDown={(event) => event.stopPropagation()}
               className="absolute right-3 top-1 grid size-11 place-items-center rounded-full text-text-primary"
             >
-              <X size={20} strokeWidth={1.5} />
+              <X size={20} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
@@ -123,7 +157,7 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
             <p className="mt-6 text-xs font-medium uppercase tracking-label text-text-muted">
               {piece.eyebrow}
             </p>
-            <h2 className="mt-2 font-serif text-3xl leading-tight">
+            <h2 id={titleId} className="mt-2 font-serif text-3xl leading-tight">
               {piece.title}
             </h2>
 
@@ -193,10 +227,10 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
               className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-accent-primary text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
             >
               Pedir esta peça no WhatsApp{" "}
-              <ArrowUpRight size={16} strokeWidth={1.5} />
+              <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
