@@ -13,6 +13,9 @@
 
   --tracking-label: 0.15em;
 
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.1;
+
   --font-serif: var(--font-display), Georgia, serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
 }

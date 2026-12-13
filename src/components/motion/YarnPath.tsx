@@ -69,6 +69,34 @@ function curveTo(from: Point, to: Point): string {
   return ` C ${from.x} ${from.y + pull}, ${to.x} ${to.y - pull}, ${to.x} ${to.y}`;
 }
 
+/**
+ * Posição do elemento dentro do container SEM contar transforms.
+ * O getBoundingClientRect inclui animações (ex.: o botão ainda deslocado pela entrada),
+ * o que fazia o fio terminar fora do lugar.
+ */
+function layoutBox(el: HTMLElement, container: HTMLElement) {
+  let top = 0;
+  let left = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== container) {
+    top += node.offsetTop;
+    left += node.offsetLeft;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  if (!node) {
+    // O container não está na cadeia de offsetParent: usa a medida visual
+    const box = container.getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    return {
+      top: rect.top - box.top,
+      left: rect.left - box.left,
+      width: rect.width,
+      height: rect.height,
+    };
+  }
+  return { top, left, width: el.offsetWidth, height: el.offsetHeight };
+}
+
 function buildPath(
   container: HTMLElement,
   target: HTMLElement | null,
@@ -82,10 +110,8 @@ function buildPath(
   const column = Math.min(box.width, MAX_COLUMN);
   const left = (box.width - column) / 2 + EDGE;
   const right = box.width - left;
-  const button = target?.getBoundingClientRect();
-  const endY = button
-    ? button.top - box.top + button.height / 2
-    : box.height - HOOK;
+  const button = target ? layoutBox(target, container) : null;
+  const endY = button ? button.top + button.height / 2 : box.height - HOOK;
 
   let d = "";
   let last: Point = { x: left, y: 0 };
@@ -132,7 +158,7 @@ function buildPath(
 
     if (isLast && button) {
       // Gancho que entra pela lateral do botão
-      const edgeX = (isLeft ? button.left : button.right) - box.left;
+      const edgeX = isLeft ? button.left : button.left + button.width;
       d += ` C ${last.x} ${last.y + (endY - last.y) * 0.7}, ${edgeX - inward * 36} ${endY}, ${edgeX} ${endY}`;
       last = { x: edgeX, y: endY };
     }
