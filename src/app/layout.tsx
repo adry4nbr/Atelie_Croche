@@ -17,10 +17,31 @@ const body = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const title = "alcir arte.crochê | Peças de crochê feitas à mão";
+const description =
+  "Peças de crochê autorais, feitas à mão e sob encomenda. Escolha a sua e peça pelo WhatsApp.";
+
 export const metadata: Metadata = {
-  title: "alcir arte.crochê | Peças de crochê feitas à mão",
-  description:
-    "Peças de crochê autorais, feitas à mão e sob encomenda. Escolha a sua e peça pelo WhatsApp.",
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title,
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "alcir arte.crochê",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export const viewport: Viewport = {
