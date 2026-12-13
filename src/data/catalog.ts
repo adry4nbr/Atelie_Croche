@@ -10,6 +10,8 @@ export interface Piece {
   description: string;
   /** Cores da foto; as finais são combinadas pelo WhatsApp */
   colors: readonly string[];
+  /** Preço inicial em reais. Opcional: só aparece na gaveta quando existir */
+  priceFrom?: number;
   image: { src: string; alt: string };
 }
 
@@ -65,6 +67,13 @@ export const catalog: readonly Piece[] = [
     },
   },
 ];
+
+export function formatPrice(value: number): string {
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(value);
+}
 
 export function buildWhatsAppUrl(piece?: Piece): string {
   const message = piece

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useScroll } from "motion/react";
 import { YarnPath } from "@/components/motion/YarnPath";
 import { CraftDetail } from "@/components/sections/CraftDetail";
@@ -8,6 +8,8 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Showcase } from "@/components/sections/Showcase";
+import { PieceDrawer } from "@/components/ui/PieceDrawer";
+import { WhatsAppFab } from "@/components/ui/WhatsAppFab";
 import { FEATURED_ID, catalog, type Piece } from "@/data/catalog";
 
 export default function Page() {
@@ -18,10 +20,17 @@ export default function Page() {
     offset: ["start start", "end end"],
   });
 
+  // A gaveta guarda a última peça mesmo fechada, para o conteúdo não sumir durante a animação
+  const [selected, setSelected] = useState<Piece | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const openPiece = useCallback((piece: Piece) => {
+    setSelected(piece);
+    setDrawerOpen(true);
+  }, []);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+
   const featured =
     catalog.find((piece) => piece.id === FEATURED_ID) ?? catalog[0];
-  // TODO: abrir o PieceDrawer
-  const openPiece = (piece: Piece) => console.log("abrir", piece.id);
 
   return (
     <>
@@ -41,6 +50,9 @@ export default function Page() {
         <CraftDetail />
         <FinalCTA buttonRef={ctaRef} />
       </main>
+
+      <PieceDrawer piece={selected} open={drawerOpen} onClose={closeDrawer} />
+      <WhatsAppFab />
     </>
   );
 }

@@ -85,12 +85,11 @@ const strip: Variants = {
 };
 
 interface HeroProps {
-  /** Peça pendurada no Hero */
+  /** Peça pendurada no Hero (não abre a gaveta: ela é só dos cards) */
   piece: Piece;
-  onOpen: (piece: Piece) => void;
 }
 
-export function Hero({ piece, onOpen }: HeroProps) {
+export function Hero({ piece }: HeroProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -107,7 +106,6 @@ export function Hero({ piece, onOpen }: HeroProps) {
   // Pêndulo: o conjunto gira em torno do topo do painel, onde o fio está preso
   const angle = useMotionValue(reduceMotion ? 0 : startAngle);
   const swing = useRef<ReturnType<typeof animate> | null>(null);
-  const moved = useRef(false);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -120,11 +118,9 @@ export function Hero({ piece, onOpen }: HeroProps) {
 
   const onPanStart = () => {
     swing.current?.stop();
-    moved.current = false;
   };
 
   const onPan = (_: PointerEvent, info: PanInfo) => {
-    if (Math.abs(info.offset.x) > 6) moved.current = true;
     angle.set(
       Math.max(-maxAngle, Math.min(maxAngle, info.offset.x * panToDeg)),
     );
@@ -136,15 +132,6 @@ export function Hero({ piece, onOpen }: HeroProps) {
       ...SPRING_CONFIG.pendulum,
       velocity: info.velocity.x * panToDeg,
     });
-  };
-
-  const handleClick = () => {
-    // Um arraste não conta como toque
-    if (moved.current) {
-      moved.current = false;
-      return;
-    }
-    onOpen(piece);
   };
 
   return (
@@ -260,12 +247,7 @@ export function Hero({ piece, onOpen }: HeroProps) {
                   </svg>
 
                   <motion.div variants={descend} className="absolute inset-0">
-                    <button
-                      type="button"
-                      aria-label={`Ver detalhes de ${piece.title}`}
-                      onClick={handleClick}
-                      className="absolute inset-0 px-8 pb-6 pt-28"
-                    >
+                    <div className="absolute inset-0 px-8 pb-6 pt-28">
                       <span className="relative block size-full">
                         <Image
                           src={piece.image.src}
@@ -277,7 +259,7 @@ export function Hero({ piece, onOpen }: HeroProps) {
                           className="object-contain"
                         />
                       </span>
-                    </button>
+                    </div>
                   </motion.div>
                 </motion.div>
               </motion.div>

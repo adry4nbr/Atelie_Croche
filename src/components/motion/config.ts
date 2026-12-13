@@ -9,4 +9,8 @@ export const SPRING_CONFIG = {
   pendulum: { type: "spring", stiffness: 30, damping: 3 },
   /** Ângulo inicial, graus por pixel de arraste e ângulo máximo (graus) */
   hang: { startAngle: 6, panToDeg: 0.12, maxAngle: 12 },
+  /** Gaveta da peça */
+  sheet: { type: "spring", stiffness: 320, damping: 34 },
+  /** Botão flutuante do WhatsApp (aparece conforme a rolagem) */
+  fab: { stiffness: 300, damping: 30 },
 } as const;
