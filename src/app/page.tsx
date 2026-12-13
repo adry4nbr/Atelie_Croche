@@ -30,11 +30,17 @@ export default function Page() {
   // A gaveta guarda a última peça mesmo fechada, para o conteúdo não sumir durante a animação
   const [selected, setSelected] = useState<Piece | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const openPiece = useCallback((piece: Piece) => {
+    triggerRef.current = document.activeElement as HTMLElement | null;
     setSelected(piece);
     setDrawerOpen(true);
   }, []);
-  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+  const closeDrawer = useCallback(() => {
+    setDrawerOpen(false);
+    // Aguarda o próximo frame para o atributo inert do fundo já ter sido removido
+    requestAnimationFrame(() => triggerRef.current?.focus());
+  }, []);
 
   const featured =
     catalog.find((piece) => piece.id === FEATURED_ID) ?? catalog[0];

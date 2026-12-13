@@ -27,13 +27,11 @@ interface PieceDrawerProps {
 export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
   const dragControls = useDragControls();
   const dialogRef = useRef<HTMLDivElement>(null);
-  const lastFocus = useRef<HTMLElement | null>(null);
   const titleId = useId();
 
-  // Esc fecha, Tab fica preso na gaveta, página não rola e foco volta ao fechar
+  // Esc fecha, Tab fica preso na gaveta e a página de trás não rola
   useEffect(() => {
     if (!open) return;
-    lastFocus.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -73,8 +71,6 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
-      // Aguarda o próximo frame para o atributo inert do fundo já ter sido removido
-      requestAnimationFrame(() => lastFocus.current?.focus());
     };
   }, [open, onClose]);
 
