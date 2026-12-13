@@ -23,12 +23,14 @@ const description =
   "Peças de crochê autorais, feitas à mão e sob encomenda. Escolha a sua e peça pelo WhatsApp.";
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  ...(siteUrl
+    ? {
+        metadataBase: new URL(siteUrl),
+        alternates: { canonical: "/" },
+      }
+    : {}),
   title,
   description,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title,
     description,
