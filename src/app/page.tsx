@@ -45,7 +45,7 @@ export default function Page() {
           progress={scrollYProgress}
         />
 
-        <Hero piece={featured} onOpen={openPiece} />
+        <Hero piece={featured} />
         <Showcase pieces={catalog} onOpen={openPiece} />
         <CraftDetail />
         <FinalCTA buttonRef={ctaRef} />
