@@ -73,7 +73,7 @@ export function FinalCTA({ buttonRef }: FinalCTAProps) {
               target="_blank"
               rel="noopener noreferrer"
               whileTap={{ scale: 0.96 }}
-              className="inline-flex min-h-14 items-center gap-3 rounded-xl bg-accent-primary px-8 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+              className="inline-flex min-h-14 items-center gap-3 rounded-xl bg-accent-dark px-8 text-sm font-semibold text-white transition-colors hover:bg-accent-dark/90"
             >
               <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
               Conversar sobre minha peça

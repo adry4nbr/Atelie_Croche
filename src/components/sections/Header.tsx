@@ -78,7 +78,7 @@ export function Header() {
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-accent-primary px-5 text-sm text-accent-dark transition-colors hover:bg-accent-primary hover:text-white"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-accent-primary px-5 text-sm text-accent-dark transition-colors hover:bg-accent-dark hover:text-white"
           >
             Vamos conversar{" "}
             <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />

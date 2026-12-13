@@ -224,7 +224,7 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
               href={buildWhatsAppUrl(piece)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-accent-primary text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-accent-dark text-sm font-semibold text-white transition-colors hover:bg-accent-dark/90"
             >
               Pedir esta peça no WhatsApp{" "}
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />

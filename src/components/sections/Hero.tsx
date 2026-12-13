@@ -91,7 +91,7 @@ function Actions() {
         variants={item}
         href="#pecas"
         whileTap={{ scale: 0.96 }}
-        className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent-primary px-7 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+        className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent-dark px-7 text-sm font-semibold text-white transition-colors hover:bg-accent-dark/90"
       >
         Encontre a sua peça{" "}
         <ArrowDownRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -174,7 +174,7 @@ export function Hero({ piece }: HeroProps) {
             <div className="relative z-4 md:py-16">
               <m.p
                 variants={item}
-                className="flex items-center gap-2 text-xs font-medium uppercase tracking-label text-accent-primary"
+                className="flex items-center gap-2 text-xs font-medium uppercase tracking-label text-accent-dark"
               >
                 <span className="size-1.5 rounded-full bg-accent-primary" />
                 Peças exclusivas • Feito à mão
