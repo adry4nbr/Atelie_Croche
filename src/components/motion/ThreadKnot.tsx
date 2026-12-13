@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
+import { m, type Variants } from "motion/react";
 import { SPRING_CONFIG } from "./config";
 
 /** Desenho do laço (viewBox 0 0 48 20), reaproveitado onde ele é desenhado no scroll */
@@ -15,7 +15,7 @@ const knot: Variants = {
 
 export function ThreadKnot({ className = "" }: { className?: string }) {
   return (
-    <motion.svg
+    <m.svg
       aria-hidden="true"
       variants={knot}
       viewBox="0 0 48 20"
@@ -29,6 +29,6 @@ export function ThreadKnot({ className = "" }: { className?: string }) {
     >
       {/* dois laços que se cruzam no centro (24,10), com pontas soltas */}
       <path d={KNOT_PATH} />
-    </motion.svg>
+    </m.svg>
   );
 }

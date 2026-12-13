@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { m, useScroll, useSpring, useTransform } from "motion/react";
 import { MessageCircle } from "lucide-react";
 import { SPRING_CONFIG } from "@/components/motion/config";
 import { buildWhatsAppUrl } from "@/data/catalog";
@@ -25,7 +25,7 @@ export function WhatsAppFab() {
   );
 
   return (
-    <motion.a
+    <m.a
       href={buildWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
@@ -34,7 +34,7 @@ export function WhatsAppFab() {
       whileTap={{ scale: 0.92 }}
       className="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-sage text-white"
     >
-      <MessageCircle size={24} strokeWidth={1.5} />
-    </motion.a>
+      <MessageCircle size={24} strokeWidth={1.5} aria-hidden="true" />
+    </m.a>
   );
 }

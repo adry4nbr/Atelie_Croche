@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { ThreadKnot } from "@/components/motion/ThreadKnot";
 import { StitchCard } from "@/components/motion/StitchCard";
 import { SPRING_CONFIG } from "@/components/motion/config";
@@ -18,7 +18,7 @@ export function Showcase({ pieces, onOpen }: ShowcaseProps) {
     // O fio desce por este lado e passa por cima do conteúdo, então o espaço entre seções é só de design
     <section id="pecas" data-yarn="right" className="scroll-mt-16 pb-24 pt-16">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
-        <motion.header
+        <m.header
           initial={reduceMotion ? false : { opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -37,7 +37,7 @@ export function Showcase({ pieces, onOpen }: ShowcaseProps) {
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-text-muted md:mt-0 md:max-w-64 md:text-right">
             Peças feitas à mão, uma de cada vez, para a mesa e para a casa.
           </p>
-        </motion.header>
+        </m.header>
 
         <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {pieces.map((piece) => (

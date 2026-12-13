@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { m, useReducedMotion, type Variants } from "motion/react";
 import { Fingerprint, Leaf, Ruler } from "lucide-react";
 import { SPRING_CONFIG } from "@/components/motion/config";
 import { KNOT_PATH } from "@/components/motion/ThreadKnot";
@@ -64,21 +64,21 @@ export function CraftDetail() {
       className="flex min-h-svh scroll-mt-16 items-center bg-bg-surface py-24 md:py-32"
     >
       <div className="mx-auto w-full max-w-6xl px-6 md:grid md:grid-cols-2 md:gap-16 md:px-10">
-        <motion.div
+        <m.div
           variants={group}
           initial={initial}
           whileInView="visible"
           viewport={{ once: true, amount: 0.4 }}
           className="relative z-4"
         >
-          <motion.p
+          <m.p
             variants={rise}
             className="text-xs font-medium uppercase tracking-label text-text-muted"
           >
             O fazer à mão
-          </motion.p>
+          </m.p>
 
-          <motion.div
+          <m.div
             variants={rise}
             className="mt-4 flex items-center justify-between gap-4 md:flex-col md:items-start md:justify-start md:gap-6"
           >
@@ -95,20 +95,20 @@ export function CraftDetail() {
               strokeLinecap="round"
               className="h-8 w-20 shrink-0 stroke-accent-primary"
             >
-              <motion.path d={KNOT_PATH} variants={knotDraw} />
+              <m.path d={KNOT_PATH} variants={knotDraw} />
             </svg>
-          </motion.div>
+          </m.div>
 
-          <motion.p
+          <m.p
             variants={rise}
             className="mt-4 max-w-sm leading-relaxed text-text-muted"
           >
             Antes de ser uma peça, é uma escolha. De fio, de cuidado, de fazer
             diferente.
-          </motion.p>
-        </motion.div>
+          </m.p>
+        </m.div>
 
-        <motion.ul
+        <m.ul
           variants={group}
           initial={initial}
           whileInView="visible"
@@ -116,17 +116,17 @@ export function CraftDetail() {
           className="relative z-4 mt-10 md:mt-0"
         >
           {PILLARS.map(({ number, title, text, Icon }, index) => (
-            <motion.li key={title} variants={rise}>
+            <m.li key={title} variants={rise}>
               {/* Linha só entre os itens, como no protótipo */}
               {index > 0 && (
-                <motion.span
+                <m.span
                   variants={rule}
                   className="block h-px origin-left bg-accent-primary/30"
                 />
               )}
               <div className="flex items-start gap-4 py-6">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full border border-accent-primary/30 text-accent-primary">
-                  <Icon size={18} strokeWidth={1.5} />
+                  <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div className="flex-1">
                   <h3 className="font-serif text-3xl leading-tight">{title}</h3>
@@ -138,9 +138,9 @@ export function CraftDetail() {
                   {number}
                 </span>
               </div>
-            </motion.li>
+            </m.li>
           ))}
-        </motion.ul>
+        </m.ul>
       </div>
     </section>
   );

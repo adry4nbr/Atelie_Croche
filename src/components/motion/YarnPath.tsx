@@ -8,7 +8,7 @@ import {
   type RefObject,
 } from "react";
 import {
-  motion,
+  m,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
@@ -183,17 +183,47 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    const measure = () =>
-      setGeometry(buildPath(container, targetRef?.current ?? null));
+    let frame = 0;
+    const measure = () => {
+      const next = buildPath(container, targetRef?.current ?? null);
+      setGeometry((prev) => {
+        if (
+          prev &&
+          next &&
+          prev.width === next.width &&
+          prev.height === next.height &&
+          prev.endY === next.endY &&
+          prev.d === next.d
+        ) {
+          return prev;
+        }
+        return next;
+      });
+    };
 
-    const observer = new ResizeObserver(measure);
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+
+    const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(container);
-    return () => observer.disconnect();
+    window.addEventListener("resize", scheduleMeasure);
+    container.addEventListener("load", scheduleMeasure, true);
+    document.fonts?.ready.then(scheduleMeasure);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", scheduleMeasure);
+      container.removeEventListener("load", scheduleMeasure, true);
+    };
   }, [containerRef, targetRef]);
 
   // Converte o scroll em comprimento de fio, mantendo a agulha sempre na tela
   const update = useCallback(
     (value: number) => {
+      if (reduceMotion) return;
       const path = pathRef.current;
       const samples = samplesRef.current;
       if (!path || !geometry || samples.length === 0) return;
@@ -245,7 +275,7 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
         `translate(${tip.x} ${tip.y}) rotate(${angle})`,
       );
     },
-    [geometry, drawn, visibility],
+    [geometry, drawn, visibility, reduceMotion],
   );
 
   useEffect(() => {
@@ -272,7 +302,7 @@ export function YarnPath({ containerRef, progress, targetRef }: YarnPathProps) {
       viewBox={`0 0 ${geometry.width} ${geometry.height}`}
       fill="none"
     >
-      <motion.path
+      <m.path
         ref={pathRef}
         d={geometry.d}
         className="stroke-accent-primary"
