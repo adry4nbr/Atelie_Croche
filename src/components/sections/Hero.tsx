@@ -84,6 +84,29 @@ const strip: Variants = {
   visible: { opacity: 1, y: 0, transition: { ...entry, delay: 0.7 } },
 };
 
+function Actions() {
+  return (
+    <>
+      <motion.a
+        variants={item}
+        href="#pecas"
+        whileTap={{ scale: 0.96 }}
+        className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent-primary px-7 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+      >
+        Encontre a sua peça <ArrowDownRight size={16} strokeWidth={1.5} />
+      </motion.a>
+
+      <motion.p
+        variants={item}
+        className="mt-4 flex max-w-44 items-start gap-3 text-xs text-text-muted"
+      >
+        <span className="mt-2 h-px w-6 shrink-0 bg-accent-primary" />
+        Feito à mão. Para durar. Para sentir.
+      </motion.p>
+    </>
+  );
+}
+
 interface HeroProps {
   /** Peça pendurada no Hero (não abre a gaveta: ela é só dos cards) */
   piece: Piece;
@@ -136,162 +159,155 @@ export function Hero({ piece }: HeroProps) {
 
   return (
     // O fio desce pela esquerda; textos e botões usam z-4 para ficar na frente dele
-    <section ref={sectionRef} data-yarn="left" className="pb-8 pt-28">
+    <section ref={sectionRef} data-yarn="left" className="pb-8 pt-28 md:pt-18">
       <motion.div
         variants={group}
         initial={reduceMotion ? false : "hidden"}
         animate="visible"
-        className="mx-auto max-w-5xl px-6"
       >
-        <div className="grid gap-4 md:grid-cols-2 md:items-center">
-          <div className="relative z-4">
-            <motion.p
-              variants={item}
-              className="flex items-center gap-2 text-xs font-medium uppercase tracking-label text-accent-primary"
-            >
-              <span className="size-1.5 rounded-full bg-accent-primary" />
-              Peças exclusivas • Feito à mão
-            </motion.p>
+        {/* Palco: no desktop o fundo bege ocupa a largura toda e o texto fica por cima */}
+        <div className="relative md:flex md:min-h-160 md:items-center">
+          <div className="absolute inset-0 hidden bg-radial from-bg-patch to-bg-sand md:block" />
 
-            <motion.h1
-              variants={item}
-              className="mt-6 font-serif text-5xl leading-tight md:text-7xl"
-            >
-              Pontos que contam{" "}
-              <em className="text-accent-primary">histórias.</em>
-            </motion.h1>
-
-            <motion.p
-              variants={item}
-              className="mt-6 max-w-md text-base leading-relaxed text-pretty text-text-muted"
-            >
-              Fios que se transformam em afeto. Crochê autoral, feito com tempo
-              e intenção, especialmente para você.
-            </motion.p>
-          </div>
-
-          {/* Painel bege em largura total no celular, com o botão por cima, como no protótipo */}
-          <motion.div
-            ref={stageRef}
-            variants={panel}
-            className="relative -mx-6 aspect-7/10 overflow-hidden bg-radial from-bg-patch to-bg-sand md:mx-0 md:rounded-2xl"
-          >
-            <div className="relative z-4 px-6 pt-6">
-              <motion.a
+          <div className="mx-auto grid w-full max-w-6xl gap-4 px-6 md:grid-cols-2 md:px-10">
+            <div className="relative z-4 md:py-16">
+              <motion.p
                 variants={item}
-                href="#pecas"
-                whileTap={{ scale: 0.96 }}
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent-primary px-7 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+                className="flex items-center gap-2 text-xs font-medium uppercase tracking-label text-accent-primary"
               >
-                Encontre a sua peça{" "}
-                <ArrowDownRight size={16} strokeWidth={1.5} />
-              </motion.a>
+                <span className="size-1.5 rounded-full bg-accent-primary" />
+                Peças exclusivas • Feito à mão
+              </motion.p>
+
+              <motion.h1
+                variants={item}
+                className="mt-6 font-serif text-5xl leading-tight md:text-7xl"
+              >
+                Pontos que contam{" "}
+                <em className="text-accent-primary">histórias.</em>
+              </motion.h1>
 
               <motion.p
                 variants={item}
-                className="mt-4 flex max-w-44 items-start gap-3 text-xs text-text-muted"
+                className="mt-6 max-w-md text-base leading-relaxed text-pretty text-text-muted"
               >
-                <span className="mt-2 h-px w-6 shrink-0 bg-accent-primary" />
-                Feito à mão. Para durar. Para sentir.
+                Fios que se transformam em afeto. Crochê autoral, feito com
+                tempo e intenção, especialmente para você.
               </motion.p>
+
+              <div className="mt-8 hidden md:block">
+                <Actions />
+              </div>
             </div>
 
-            {/* Conjunto pendurado: puxe de lado e solte para balançar */}
+            {/* Celular: painel bege em largura total, com o botão por cima. Desktop: ocupa o palco inteiro */}
             <motion.div
-              onPanStart={reduceMotion ? undefined : onPanStart}
-              onPan={reduceMotion ? undefined : onPan}
-              onPanEnd={reduceMotion ? undefined : onPanEnd}
-              style={{ rotate: angle, originX: 0.5, originY: 0 }}
-              className="absolute bottom-20 left-14 right-0 top-0 touch-pan-y cursor-grab active:cursor-grabbing"
+              ref={stageRef}
+              variants={panel}
+              className="relative -mx-6 aspect-7/10 overflow-hidden bg-radial from-bg-patch to-bg-sand md:absolute md:inset-0 md:mx-0 md:aspect-auto md:bg-none"
             >
-              <motion.div
-                style={reduceMotion ? undefined : { y: parallaxY }}
-                className="absolute inset-0"
-              >
-                {/* Sombra no chão */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
-                  <motion.div
-                    animate={float.shadow}
-                    transition={float.transition}
-                    className="h-4 w-1/2 rounded-full bg-accent-dark blur-lg"
-                  />
-                </div>
+              <div className="relative z-4 px-6 pt-6 md:hidden">
+                <Actions />
+              </div>
 
+              {/* Conjunto pendurado: puxe de lado e solte para balançar */}
+              <motion.div
+                onPanStart={reduceMotion ? undefined : onPanStart}
+                onPan={reduceMotion ? undefined : onPan}
+                onPanEnd={reduceMotion ? undefined : onPanEnd}
+                style={{ rotate: angle, originX: 0.5, originY: 0 }}
+                className="absolute bottom-20 left-14 right-0 top-0 touch-pan-y cursor-grab active:cursor-grabbing md:bottom-24 md:left-1/2"
+              >
                 <motion.div
-                  animate={float.piece}
-                  transition={float.transition}
+                  style={reduceMotion ? undefined : { y: parallaxY }}
                   className="absolute inset-0"
                 >
-                  {/* Fio preso ao topo do painel, terminando num pequeno nó sobre a peça */}
-                  <svg
-                    aria-hidden="true"
-                    viewBox={`0 0 12 ${THREAD_LENGTH}`}
-                    height={THREAD_LENGTH}
-                    fill="none"
-                    className="pointer-events-none absolute -top-4 left-1/2 w-3 -translate-x-1/2 overflow-visible"
-                  >
-                    <motion.path
-                      variants={threadDraw}
-                      d={`M 6 0 V ${THREAD_LENGTH - 6}`}
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      className="stroke-accent-primary"
+                  {/* Sombra no chão */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+                    <motion.div
+                      animate={float.shadow}
+                      transition={float.transition}
+                      className="h-4 w-1/2 rounded-full bg-accent-dark blur-lg"
                     />
-                    <motion.circle
-                      variants={knotFade}
-                      cx="6"
-                      cy={THREAD_LENGTH - 3}
-                      r="3"
-                      className="fill-accent-primary"
-                    />
-                  </svg>
+                  </div>
 
-                  <motion.div variants={descend} className="absolute inset-0">
-                    <div className="absolute inset-0 px-8 pb-6 pt-28">
-                      <span className="relative block size-full">
-                        <Image
-                          src={piece.image.src}
-                          alt={piece.image.alt}
-                          fill
-                          preload
-                          draggable={false}
-                          sizes="(min-width: 768px) 384px, 90vw"
-                          className="object-contain"
-                        />
-                      </span>
-                    </div>
+                  <motion.div
+                    animate={float.piece}
+                    transition={float.transition}
+                    className="absolute inset-0"
+                  >
+                    {/* Fio preso ao topo do painel, terminando num pequeno nó sobre a peça */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox={`0 0 12 ${THREAD_LENGTH}`}
+                      height={THREAD_LENGTH}
+                      fill="none"
+                      className="pointer-events-none absolute -top-4 left-1/2 w-3 -translate-x-1/2 overflow-visible"
+                    >
+                      <motion.path
+                        variants={threadDraw}
+                        d={`M 6 0 V ${THREAD_LENGTH - 6}`}
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        className="stroke-accent-primary"
+                      />
+                      <motion.circle
+                        variants={knotFade}
+                        cx="6"
+                        cy={THREAD_LENGTH - 3}
+                        r="3"
+                        className="fill-accent-primary"
+                      />
+                    </svg>
+
+                    <motion.div variants={descend} className="absolute inset-0">
+                      <div className="absolute inset-0 px-8 pb-6 pt-28">
+                        <span className="relative block size-full">
+                          <Image
+                            src={piece.image.src}
+                            alt={piece.image.alt}
+                            fill
+                            preload
+                            draggable={false}
+                            sizes="(min-width: 768px) 480px, 90vw"
+                            className="object-contain"
+                          />
+                        </span>
+                      </div>
+                    </motion.div>
                   </motion.div>
                 </motion.div>
               </motion.div>
-            </motion.div>
 
-            <motion.div
-              variants={item}
-              className="absolute inset-x-6 bottom-6 z-4 flex items-end justify-between"
-            >
-              <a
-                href="#pecas"
-                aria-label="Ir para as peças"
-                className="grid size-11 place-items-center rounded-full border border-line bg-bg-primary/70 text-text-primary"
+              <motion.div
+                variants={item}
+                className="absolute inset-x-6 bottom-6 z-4 flex items-end justify-between md:inset-x-10 md:bottom-8"
               >
-                <ArrowDown size={18} strokeWidth={1.5} />
-              </a>
+                <a
+                  href="#pecas"
+                  aria-label="Ir para as peças"
+                  className="grid size-11 place-items-center rounded-full border border-line bg-bg-primary/70 text-text-primary"
+                >
+                  <ArrowDown size={18} strokeWidth={1.5} />
+                </a>
 
-              <div className="max-w-40 text-right">
-                <p className="text-xs font-medium uppercase tracking-label text-text-muted">
-                  Peça em destaque
-                </p>
-                <p className="mt-1 font-serif text-base leading-tight">
-                  {piece.title}
-                </p>
-              </div>
+                <div className="max-w-40 text-right">
+                  <p className="text-xs font-medium uppercase tracking-label text-text-muted">
+                    Peça em destaque
+                  </p>
+                  <p className="mt-1 font-serif text-base leading-tight">
+                    {piece.title}
+                  </p>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
 
+        {/* Faixa de pilares em largura total */}
         <motion.ul
           variants={strip}
-          className="relative z-4 -mx-6 grid grid-cols-3 gap-2 border-y border-accent-primary/30 px-6 py-4 md:mx-0"
+          className="relative z-4 grid grid-cols-3 gap-2 border-y border-accent-primary/30 px-6 py-4 md:flex md:justify-center md:gap-24 md:px-10"
         >
           {PILLARS.map(({ label, Icon }) => (
             <li

@@ -15,55 +15,54 @@ export interface Piece {
   image: { src: string; alt: string };
 }
 
-// TODO: trocar todo o conteúdo abaixo pelos dados reais da artesã.
 /** Peça que levita no Hero */
-export const FEATURED_ID = "caminho-de-mesa-rosa";
+export const FEATURED_ID = "trilho-mega-rosa";
 
-export const WHATSAPP_NUMBER = "5581999999999";
+/** Formato internacional, só números: 55 (Brasil) + DDD + número */
+export const WHATSAPP_NUMBER = "558188571148";
 
-// TODO: a artesã vai enviar nome, medidas, linha e cores de cada peça.
-// Tudo que está "A confirmar" é provisório.
 export const catalog: readonly Piece[] = [
   {
-    id: "jogo-americano-botoes",
+    id: "jogo-de-sousplat-tulipas",
     number: "01",
     eyebrow: "Para a sua mesa",
-    title: "Jogo Americano Botões de Rosa",
-    yarn: "Linha a confirmar",
-    dimensions: "A confirmar",
-    description: "A confirmar",
-    colors: ["Branco", "Vermelho", "Verde", "Dourado"],
+    title: "Jogo de Sousplat Tulipas",
+    yarn: "Barbante 85% algodão nº 6 e linha Encanto",
+    dimensions: "40 × 40 cm",
+    description:
+      "Sousplat redondo com borda de tulipas em relevo, em vermelho e verde.",
+    colors: ["Cru", "Vermelho maravilha", "Verde bandeira"],
     image: {
       src: "/pecas/jogo-americano.webp",
-      alt: "Jogo americano redondo de crochê com borda de botões vermelhos",
+      alt: "Sousplat redondo de crochê com borda de tulipas vermelhas",
     },
   },
   {
-    id: "toalhinha-rendada",
+    id: "centro-de-mesa",
     number: "02",
     eyebrow: "Para decorar",
-    title: "Toalhinha Rendada",
-    yarn: "Linha a confirmar",
-    dimensions: "A confirmar",
-    description: "A confirmar",
+    title: "Centro de Mesa",
+    yarn: "Barbante 85% algodão",
+    dimensions: "75 × 75 cm",
+    description: "Centro de mesa rendado em formato de flor, todo em branco.",
     colors: ["Branco"],
     image: {
       src: "/pecas/toalhinha-rendada.webp",
-      alt: "Toalhinha de crochê rendada em formato de flor",
+      alt: "Centro de mesa de crochê rendado em formato de flor",
     },
   },
   {
-    id: "caminho-de-mesa-rosa",
+    id: "trilho-mega-rosa",
     number: "03",
     eyebrow: "Para a sua mesa",
-    title: "Caminho de Mesa com Rosa",
-    yarn: "Linha a confirmar",
-    dimensions: "A confirmar",
-    description: "A confirmar",
-    colors: ["Branco", "Rosé antigo", "Verde"],
+    title: "Trilho Mega Rosa",
+    yarn: "Barbante 85% algodão nº 6 e fio mesclado 100% algodão",
+    dimensions: "135 × 42 cm",
+    description: "Trilho de mesa com rosas e folhas em relevo nas pontas.",
+    colors: ["Cru", "Castanho", "Verde mesclado"],
     image: {
       src: "/pecas/caminho-de-mesa-rosa.webp",
-      alt: "Caminho de mesa de crochê com rosas e folhas",
+      alt: "Trilho de mesa de crochê com rosas e folhas",
     },
   },
 ];

@@ -46,7 +46,10 @@ const rule: Variants = {
 
 const knotDraw: Variants = {
   hidden: { pathLength: 0 },
-  visible: { pathLength: 1, transition: { duration: 1.4, delay: 0.3, ease: "easeInOut" } },
+  visible: {
+    pathLength: 1,
+    transition: { duration: 1.4, delay: 0.3, ease: "easeInOut" },
+  },
 };
 
 export function CraftDetail() {
@@ -55,8 +58,12 @@ export function CraftDetail() {
 
   return (
     // Fundo na própria <section> (sem position); o fio passa por cima e o texto usa z-4
-    <section id="fazer-a-mao" data-yarn="left" className="scroll-mt-16 bg-bg-surface py-20">
-      <div className="mx-auto max-w-5xl px-6 md:grid md:grid-cols-2 md:gap-16">
+    <section
+      id="fazer-a-mao"
+      data-yarn="left"
+      className="flex min-h-svh scroll-mt-16 items-center bg-bg-surface py-24 md:py-32"
+    >
+      <div className="mx-auto w-full max-w-6xl px-6 md:grid md:grid-cols-2 md:gap-16 md:px-10">
         <motion.div
           variants={group}
           initial={initial}
@@ -71,9 +78,14 @@ export function CraftDetail() {
             O fazer à mão
           </motion.p>
 
-          <motion.div variants={rise} className="mt-4 flex items-center justify-between gap-4 md:justify-start md:gap-8">
-            <h2 className="font-serif text-display">
-              O detalhe do <em className="text-accent-primary">ponto.</em>
+          <motion.div
+            variants={rise}
+            className="mt-4 flex items-center justify-between gap-4 md:flex-col md:items-start md:justify-start md:gap-6"
+          >
+            <h2 className="font-serif text-display md:text-6xl md:leading-tight">
+              O detalhe
+              <br />
+              do <em className="text-accent-primary">ponto.</em>
             </h2>
             <svg
               aria-hidden="true"
@@ -87,8 +99,12 @@ export function CraftDetail() {
             </svg>
           </motion.div>
 
-          <motion.p variants={rise} className="mt-4 max-w-sm leading-relaxed text-text-muted">
-            Antes de ser uma peça, é uma escolha. De fio, de cuidado, de fazer diferente.
+          <motion.p
+            variants={rise}
+            className="mt-4 max-w-sm leading-relaxed text-text-muted"
+          >
+            Antes de ser uma peça, é uma escolha. De fio, de cuidado, de fazer
+            diferente.
           </motion.p>
         </motion.div>
 
@@ -102,16 +118,25 @@ export function CraftDetail() {
           {PILLARS.map(({ number, title, text, Icon }, index) => (
             <motion.li key={title} variants={rise}>
               {/* Linha só entre os itens, como no protótipo */}
-              {index > 0 && <motion.span variants={rule} className="block h-px origin-left bg-accent-primary/30" />}
+              {index > 0 && (
+                <motion.span
+                  variants={rule}
+                  className="block h-px origin-left bg-accent-primary/30"
+                />
+              )}
               <div className="flex items-start gap-4 py-6">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full border border-accent-primary/30 text-accent-primary">
                   <Icon size={18} strokeWidth={1.5} />
                 </span>
                 <div className="flex-1">
                   <h3 className="font-serif text-3xl leading-tight">{title}</h3>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-muted">{text}</p>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-muted">
+                    {text}
+                  </p>
                 </div>
-                <span className="font-serif text-sm text-text-muted">{number}</span>
+                <span className="font-serif text-sm text-text-muted">
+                  {number}
+                </span>
               </div>
             </motion.li>
           ))}

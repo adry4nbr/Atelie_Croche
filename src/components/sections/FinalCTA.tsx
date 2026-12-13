@@ -40,7 +40,7 @@ export function FinalCTA({ buttonRef }: FinalCTAProps) {
           initial={reduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.4 }}
-          className="relative z-4 mx-auto max-w-md"
+          className="relative z-4 mx-auto max-w-md md:max-w-xl"
         >
           <motion.p
             variants={rise}
@@ -49,7 +49,10 @@ export function FinalCTA({ buttonRef }: FinalCTAProps) {
             Vamos criar algo seu?
           </motion.p>
 
-          <motion.h2 variants={rise} className="mt-4 font-serif text-display">
+          <motion.h2
+            variants={rise}
+            className="mt-4 font-serif text-display md:text-6xl md:leading-tight"
+          >
             A próxima história pode ser{" "}
             <em className="text-accent-primary">a sua.</em>
           </motion.h2>
@@ -88,8 +91,8 @@ export function FinalCTA({ buttonRef }: FinalCTAProps) {
       </section>
 
       {/* Centralizado, como a chamada acima; o © não repete a marca que já está logo em cima */}
-      <footer className="relative z-4 mx-auto max-w-5xl px-6 pb-16">
-        <div className="flex flex-col items-center gap-5 border-t border-line pt-10 text-center">
+      <footer className="relative z-4 mx-auto max-w-6xl px-6 pb-16 md:px-10">
+        <div className="flex flex-col items-center gap-5 border-t border-line pt-10 text-center md:flex-row md:justify-between">
           <p className="font-serif text-3xl leading-none">
             alcir arte<span className="text-accent-primary">.</span>crochê
           </p>

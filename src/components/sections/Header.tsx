@@ -39,13 +39,13 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-5 bg-bg-primary/80 backdrop-blur-md">
       {open && (
         <div
-          className="fixed inset-0 -z-10"
+          className="fixed inset-0 -z-10 md:hidden"
           onClick={() => setOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-18 md:px-10">
         <a
           href="#"
           className="flex items-center gap-3"
@@ -57,13 +57,40 @@ export function Header() {
           </span>
         </a>
 
+        {/* Desktop: links direto na barra */}
+        <nav
+          aria-label="Principal"
+          className="hidden items-center gap-10 md:flex"
+        >
+          <a
+            href="#pecas"
+            className="text-sm text-text-primary transition-colors hover:text-accent-dark"
+          >
+            As peças
+          </a>
+          <a
+            href="#fazer-a-mao"
+            className="text-sm text-text-primary transition-colors hover:text-accent-dark"
+          >
+            O fazer à mão
+          </a>
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-accent-primary px-5 text-sm text-accent-dark transition-colors hover:bg-accent-primary hover:text-white"
+          >
+            Vamos conversar <ArrowUpRight size={14} strokeWidth={1.5} />
+          </a>
+        </nav>
+
         <button
           type="button"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
           aria-controls="menu-principal"
           onClick={() => setOpen((value) => !value)}
-          className="grid size-11 place-items-center rounded-full text-text-primary"
+          className="grid size-11 place-items-center rounded-full text-text-primary md:hidden"
         >
           {open ? (
             <X size={22} strokeWidth={1.5} />
@@ -90,7 +117,7 @@ export function Header() {
               scale: 0.96,
               transition: { duration: 0.15 },
             }}
-            className="absolute right-6 top-full w-60 origin-top-right rounded-2xl border border-line bg-bg-primary p-2"
+            className="absolute right-6 top-full w-60 origin-top-right rounded-2xl border border-line bg-bg-primary p-2 md:hidden"
           >
             {LINKS.map(({ label, href, Icon, external }) => (
               <a

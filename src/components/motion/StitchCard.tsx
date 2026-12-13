@@ -58,6 +58,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ y: SPRING_CONFIG.reveal, opacity: { duration: 0.6 } }}
+      className="h-full"
     >
       <motion.article
         variants={card}
@@ -65,7 +66,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
         whileHover="stretch"
         whileTap={["tap", "stretch"]}
         onClick={() => onOpen(piece)}
-        className="cursor-pointer overflow-hidden rounded-2xl bg-bg-surface"
+        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl bg-bg-surface"
       >
         {/* Retalho bege "costurado" no card. O whileInView fica aqui: elementos dentro de <mask> não são observáveis */}
         <motion.div
@@ -163,7 +164,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
           </button>
         </motion.div>
 
-        <div className="px-5 pb-4 pt-5">
+        <div className="flex flex-1 flex-col px-5 pb-4 pt-5">
           <div className="relative z-4">
             <p className="text-xs font-medium uppercase tracking-label text-text-muted">
               {piece.eyebrow}
@@ -179,7 +180,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
             </p>
           </div>
 
-          <div className="mt-4 flex items-center justify-between">
+          <div className="mt-auto flex items-center justify-between pt-4">
             <a
               href={buildWhatsAppUrl(piece)}
               target="_blank"
