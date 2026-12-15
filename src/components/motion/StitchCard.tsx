@@ -182,6 +182,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
               href={buildWhatsAppUrl(piece)}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Quero uma assim: ${piece.title} (abre o WhatsApp)`}
               className="relative z-4 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent-dark"
             >
               Quero uma assim{" "}
