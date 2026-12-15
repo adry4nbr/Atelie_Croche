@@ -101,7 +101,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
               src={piece.image.src}
               alt={piece.image.alt}
               fill
-              sizes="(min-width: 1024px) 320px, (min-width: 768px) 360px, calc(100vw - 7rem)"
+              sizes="(min-width: 1280px) 250px, (min-width: 1024px) 320px, (min-width: 768px) 360px, calc(100vw - 7rem)"
               className="object-contain px-8 pb-14 pt-8"
             />
           </m.div>
@@ -166,7 +166,7 @@ export function StitchCard({ piece, onOpen }: StitchCardProps) {
             <p className="text-xs font-medium uppercase tracking-label text-text-muted">
               {piece.eyebrow}
             </p>
-            <h3 className="mt-2 font-serif text-3xl leading-tight">
+            <h3 className="mt-2 font-serif text-3xl leading-tight xl:text-2xl">
               {piece.title}
             </h3>
             <p className="mt-3 inline-block rounded border border-dashed border-accent-primary/50 px-3 py-1.5 text-xs text-text-muted">

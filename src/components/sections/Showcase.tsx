@@ -39,7 +39,7 @@ export function Showcase({ pieces, onOpen }: ShowcaseProps) {
           </p>
         </m.header>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
           {pieces.map((piece) => (
             <StitchCard key={piece.id} piece={piece} onOpen={onOpen} />
           ))}
