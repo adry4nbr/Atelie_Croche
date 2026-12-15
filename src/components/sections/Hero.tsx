@@ -15,6 +15,7 @@ import {
 import {
   ArrowDown,
   ArrowDownRight,
+  ArrowUpRight,
   Heart,
   Sparkles,
   Spool,
