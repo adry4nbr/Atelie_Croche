@@ -109,11 +109,13 @@ function Actions() {
 }
 
 interface HeroProps {
-  /** Peça pendurada no Hero (não abre a gaveta: ela é só dos cards) */
+  /** Peça pendurada no Hero */
   piece: Piece;
+  /** Abre a gaveta de detalhes da peça em destaque */
+  onOpen: (piece: Piece) => void;
 }
 
-export function Hero({ piece }: HeroProps) {
+export function Hero({ piece, onOpen }: HeroProps) {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -293,14 +295,26 @@ export function Hero({ piece }: HeroProps) {
                   <ArrowDown size={18} strokeWidth={1.5} aria-hidden="true" />
                 </a>
 
-                <div className="max-w-40 text-right">
-                  <p className="text-xs font-medium uppercase tracking-label text-text-muted">
+                <button
+                  type="button"
+                  onClick={() => onOpen(piece)}
+                  className="inline-flex min-h-11 max-w-44 cursor-pointer flex-col items-end justify-center text-right"
+                >
+                  <span className="text-xs font-medium uppercase tracking-label text-text-muted">
                     Peça em destaque
-                  </p>
-                  <p className="mt-1 font-serif text-base leading-tight">
+                  </span>
+                  <span className="mt-1 font-serif text-base leading-tight">
                     {piece.title}
-                  </p>
-                </div>
+                  </span>
+                  <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-accent-dark underline underline-offset-4">
+                    Ver detalhes
+                    <ArrowUpRight
+                      size={14}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
               </m.div>
             </m.div>
           </div>

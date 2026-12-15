@@ -44,6 +44,7 @@ export default function Page() {
 
   const featured =
     catalog.find((piece) => piece.id === FEATURED_ID) ?? catalog[0];
+  const showcasePieces = catalog.filter((piece) => piece.id !== featured.id);
 
   return (
     <MotionProvider>
@@ -67,8 +68,8 @@ export default function Page() {
             progress={scrollYProgress}
           />
 
-          <Hero piece={featured} />
-          <Showcase pieces={catalog} onOpen={openPiece} />
+          <Hero piece={featured} onOpen={openPiece} />
+          <Showcase pieces={showcasePieces} onOpen={openPiece} />
           <CraftDetail />
           <FinalCTA buttonRef={ctaRef} />
         </main>

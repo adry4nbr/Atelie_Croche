@@ -133,9 +133,11 @@ export function PieceDrawer({ piece, open, onClose }: PieceDrawerProps) {
             {/* Foto ampliada sobre o retalho bege, como nos cards */}
             <div className="relative aspect-square overflow-hidden rounded-2xl bg-bg-patch">
               <div className="pointer-events-none absolute inset-2 rounded-xl border border-dashed border-accent-primary/60" />
-              <span className="absolute left-5 top-4 font-serif text-xl">
-                {piece.number}
-              </span>
+              {piece.number && (
+                <span className="absolute left-5 top-4 font-serif text-xl">
+                  {piece.number}
+                </span>
+              )}
 
               <div className="pointer-events-none absolute inset-x-0 bottom-8 flex justify-center">
                 <div className="h-3 w-1/2 rounded-full bg-accent-dark/40 blur-lg" />
